@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repositorio de Recursos Digitales para el Aula</title>
+<meta name="description" content="Herramientas digitales seleccionadas y explicadas para docentes de Educación Media.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+/* =====================================================
+   COLORES: para cambiar el aspecto del sitio, editar aquí
+   ===================================================== */
+:root {
+  --azul: #17456b;
+  --azul-claro: #e7f0f7;
+  --azul-texto-claro: #dbe8f3;
+  --naranja: #c2571a;
+  --tinta: #22304a;
+  --tinta-suave: #4c5a72;
+  --borde: #cfd8e4;
+  --linea: #dde3ec;
+  --blanco: #ffffff;
+  --letra: "Open Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { margin: 0; font-family: var(--letra); font-size: 16px; line-height: 1.5; color: var(--tinta); background: var(--blanco); }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
+a { color: var(--azul); }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--naranja); outline-offset: 3px; }
+main:focus, h2:focus { outline: none; }
+
+.contenedor { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 56px; }
+.saltar { position: absolute; left: 16px; top: -60px; background: var(--blanco); padding: 10px 16px; z-index: 2; }
+.saltar:focus { top: 8px; }
+
+/* Encabezado */
+.encabezado { border-bottom: 1px solid var(--linea); }
+.encabezado .contenedor { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 28px; min-height: 64px; padding-top: 10px; padding-bottom: 10px; }
+.marca { font-size: 18px; font-weight: 700; color: var(--tinta); text-decoration: none; }
+.menu { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.menu a { color: var(--tinta); text-decoration: none; font-size: 15px; padding: 8px 0; }
+.menu a:hover, .menu a[aria-current] { color: var(--azul); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+/* Portada */
+.portada { background: var(--azul); color: var(--blanco); padding: 50px 0 48px; }
+.portada h1 { font-size: clamp(28px, 4.2vw, 39px); }
+.portada p { margin-top: 10px; font-size: 18px; color: var(--azul-texto-claro); }
+.buscador { margin-top: 24px; max-width: 520px; }
+.buscador input { width: 100%; height: 50px; padding: 0 18px; border: 0; border-radius: 8px; background: var(--blanco); color: var(--tinta); font: inherit; }
+.buscador input::placeholder { color: #5b6880; opacity: 1; }
+.buscador input:focus-visible { outline-color: var(--blanco); }
+
+/* Secciones */
+.seccion { padding: 40px 0; }
+.seccion h2 { font-size: 25px; }
+
+/* Tarjetas de categorías */
+.categorias { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 20px 0 0; padding: 0; list-style: none; }
+.categorias a { display: block; height: 100%; padding: 19px 18px 20px; border: 1px solid var(--borde); border-radius: 10px; color: var(--tinta-suave); text-decoration: none; font-size: 14.5px; line-height: 1.42; transition: border-color .15s, background-color .15s; }
+.categorias a:hover { border-color: var(--azul); background: var(--azul-claro); }
+.categorias svg { display: block; width: 28px; height: 28px; margin-bottom: 18px; color: var(--naranja); }
+.categorias h3 { margin-bottom: 5px; font-size: 17px; color: var(--tinta); }
+
+/* Etiquetas para filtrar */
+.filtros { display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 38px; }
+.filtros h3 { margin-bottom: 12px; font-size: 16px; }
+.opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.opcion { min-height: 34px; padding: 5px 15px; border: 0; border-radius: 17px; background: var(--azul-claro); color: var(--azul); font: inherit; font-size: 14.5px; cursor: pointer; transition: background-color .15s; }
+.opcion:hover { background: #d3e3f0; }
+.opcion[aria-pressed="true"] { background: var(--azul); color: var(--blanco); }
+
+/* Resultados */
+.volver { display: inline-block; margin-bottom: 14px; font-size: 15px; }
+.bajada { margin-top: 6px; color: var(--tinta-suave); }
+.resultados .filtros { margin-top: 24px; }
+.barra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--linea); }
+.barra button { padding: 6px 0; border: 0; background: none; color: var(--azul); font: inherit; font-size: 15px; text-decoration: underline; cursor: pointer; }
+.fichas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 18px 0 0; padding: 0; list-style: none; }
+.ficha { display: flex; flex-direction: column; padding: 20px; border: 1px solid var(--borde); border-radius: 10px; }
+.ficha h3 { font-size: 18px; }
+.ficha .categoria { margin-top: 2px; font-size: 14px; color: #a84610; }
+.ficha .descripcion { margin-top: 10px; font-size: 15px; color: var(--tinta-suave); }
+.ficha dl { margin: 14px 0 18px; font-size: 14px; }
+.ficha dl div { display: flex; gap: 6px; }
+.ficha dt { flex: none; font-weight: 600; }
+.ficha dd { margin: 0; color: var(--tinta-suave); }
+.boton { display: inline-block; align-self: flex-start; margin-top: auto; padding: 9px 16px; border-radius: 8px; background: var(--azul); color: var(--blanco); font-size: 15px; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.boton:hover { background: #0f3452; }
+.vacio { margin-top: 18px; padding: 24px; border-radius: 10px; background: var(--azul-claro); }
+
+/* Páginas de texto */
+.texto { max-width: 720px; }
+.texto h2 { font-size: 29px; }
+.texto h3 { margin-top: 30px; font-size: 19px; }
+.texto p { margin-top: 12px; }
+.texto .boton { margin-top: 22px; }
+
+.pie { border-top: 1px solid var(--linea); padding: 24px 0 28px; font-size: 14.5px; color: var(--tinta-suave); }
+
+/* Tabletas y celulares */
+@media (max-width: 1000px) {
+  .contenedor { padding: 0 32px; }
+  .categorias, .fichas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .contenedor { padding: 0 20px; }
+  .menu { gap: 0 20px; }
+  .portada { padding: 34px 0; }
+  .categorias, .fichas { grid-template-columns: minmax(0, 1fr); }
+  .categorias { gap: 12px; }
+  .categorias a { display: grid; grid-template-columns: 28px 1fr; column-gap: 16px; padding: 16px; }
+  .categorias svg { grid-row: span 2; margin: 0; }
+  .opcion { min-height: 42px; border-radius: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<header class="encabezado">
+  <div class="contenedor">
+    <a class="marca" href="#inicio">Recursos Digitales para el Aula</a>
+    <nav class="menu" aria-label="Menú principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#categorias">Categorías</a>
+      <a href="#acerca">Acerca del proyecto</a>
+      <a href="#sugerir">Sugerir una herramienta</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+
+  <section class="portada" id="portada">
+    <div class="contenedor">
+      <h1>Repositorio de Recursos Digitales para el Aula</h1>
+      <p>Herramientas seleccionadas y explicadas para docentes de Educación Media.</p>
+      <form class="buscador" id="buscador" role="search">
+        <input type="search" id="busqueda" placeholder="Buscar una herramienta" aria-label="Buscar una herramienta" autocomplete="off">
+      </form>
+    </div>
+  </section>
+
+  <!-- INICIO -->
+  <section class="seccion" id="vista-inicio">
+    <div class="contenedor">
+      <h2 id="titulo-categorias">¿Qué necesita hacer?</h2>
+      <ul class="categorias" id="lista-categorias"></ul>
+      <div class="filtros" data-filtros></div>
+    </div>
+  </section>
+
+  <!-- RESULTADOS -->
+  <section class="seccion resultados" id="vista-resultados" hidden>
+    <div class="contenedor">
+      <a class="volver" href="#categorias">Volver a las categorías</a>
+      <h2 id="titulo-resultados" tabindex="-1"></h2>
+      <p class="bajada" id="bajada-resultados"></p>
+      <div class="filtros" data-filtros></div>
+      <div class="barra">
+        <span id="cantidad" role="status"></span>
+        <button type="button" id="limpiar">Quitar filtros</button>
+      </div>
+      <ul class="fichas" id="fichas"></ul>
+      <p class="vacio" id="vacio" hidden>No hay herramientas que coincidan. Pruebe con otra palabra o quite algún filtro.</p>
+    </div>
+  </section>
+
+  <!-- ACERCA DEL PROYECTO -->
+  <section class="seccion" id="vista-acerca" hidden>
+    <div class="contenedor texto">
+      <h2 tabindex="-1">Acerca del proyecto</h2>
+      <p>Este repositorio reúne herramientas digitales para usar en el aula, seleccionadas y explicadas para docentes de Educación Media de Uruguay. Su propósito es facilitar la elección de una herramienta adecuada sin tener que buscar y probar muchas por cuenta propia.</p>
+      <h3>Cómo está organizado</h3>
+      <p>Las herramientas se agrupan según lo que el docente necesita hacer. Además, cada ficha indica en qué momento de la clase puede usarse y qué nivel técnico requiere, para que cada docente elija según su experiencia.</p>
+      <h3>Quiénes lo hacen</h3>
+      <p>Es el Proyecto Técnico de Fin de Carrera de Florencia Sierra y Sol Martínez, de la carrera Asistente Docente en Tecnologías Digitales (INET, Consejo de Formación en Educación).</p>
+    </div>
+  </section>
+
+  <!-- SUGERIR -->
+  <section class="seccion" id="vista-sugerir" hidden>
+    <div class="contenedor texto">
+      <h2 tabindex="-1">Sugerir una herramienta</h2>
+      <p>¿Usa en sus clases una herramienta que no está en el repositorio? Puede proponerla indicando su nombre, el enlace y para qué la utiliza.</p>
+      <a class="boton" id="enlace-formulario" target="_blank" rel="noopener" hidden>Abrir el formulario</a>
+      <p class="vacio" id="sin-formulario">El formulario de sugerencias estará disponible próximamente.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor">Florencia Sierra y Sol Martínez · INET, Consejo de Formación en Educación</div>
+</footer>
+
+<script>
+/* =====================================================
+   1. FORMULARIO DE SUGERENCIAS
+   Pegar entre las comillas el enlace de Google Forms.
+   ===================================================== */
+const FORMULARIO = "";
+
+/* =====================================================
+   2. CATEGORÍAS
+   Para quitar una, borrar su línea y cambiar la categoría
+   de las herramientas que la usaban.
+   ===================================================== */
+const CATEGORIAS = [
+  { id: "preparar",   nombre: "Preparar materiales",             texto: "Elaborar o adaptar recursos antes de la clase",  icono: '<path d="M4 20v-4.5L15.5 4 20 8.500 8.500 20z"/>' },
+  { id: "motivar",    nombre: "Motivar la participación",        texto: "Captar la atención e involucrar al grupo",       icono: '<path d="M3.500 4h17v12H10l-5 4.500V16H3.500z"/>' },
+  { id: "visualizar", nombre: "Visualizar o simular",            texto: "Mostrar fenómenos difíciles de observar",        icono: '<path d="M1.500 12S5.500 5 12 5s10.500 7 10.500 7-4 7-10.500 7S1.500 12 1.500 12z"/><circle cx="12" cy="12" r="3"/>' },
+  { id: "practicar",  nombre: "Practicar y afianzar",            texto: "Repasar con juegos y ejercicios",                icono: '<path d="M20 4v6h-6"/><path d="M19.500 10a8 8 0 1 0-1.800 7.600"/>' },
+  { id: "crear",      nombre: "Crear y colaborar",               texto: "Elaborar producciones, solos o en equipo",       icono: '<circle cx="8" cy="7.500" r="3.200"/><path d="M1.500 20v-1.500a6.500 5.500 0 0 1 13 0V20"/><circle cx="17.500" cy="8" r="2.600"/><path d="M17 13.500c3.200 0 5.500 2 5.500 5"/>' },
+  { id: "organizar",  nombre: "Sortear, agrupar y medir el tiempo", texto: "Organizar la dinámica de la clase",           icono: '<circle cx="12" cy="12" r="9.500"/><path d="M12 6.500V12l4 2"/>' },
+  { id: "evaluar",    nombre: "Evaluar",                         texto: "Valorar aprendizajes y dar devolución",          icono: '<path d="M4 12.500l5.500 5.500L20.500 6"/>' }
+];
+
+const MOMENTOS = ["Antes de la clase", "Inicio", "Desarrollo", "Cierre"];
+const NIVELES = ["Inicial", "Intermedio", "Avanzado"];
+
+/* =====================================================
+   3. HERRAMIENTAS
+   Para agregar una, copiar un bloque { ... }, pegarlo
+   debajo y cambiar los datos. No olvidar la coma final.
+   - categoria: uno de los "id" de arriba
+   - tambien:   otras categorías donde es útil (opcional)
+   - momentos y nivel: escritos igual que en las listas
+   ===================================================== */
+const HERRAMIENTAS = [
+  // Preparar materiales
+  { nombre: "Gemini", enlace: "https://gemini.google.com/", categoria: "preparar",
+    momentos: ["Antes de la clase"], nivel: "Inicial",
+    descripcion: "Asistente de inteligencia artificial de Google. Ayuda a redactar consignas, adaptar textos y generar ideas de actividades." },
+  { nombre: "Claude", enlace: "https://claude.ai/", categoria: "preparar",
+    momentos: ["Antes de la clase"], nivel: "Inicial",
+    descripcion: "Asistente de inteligencia artificial de Anthropic. Permite elaborar y revisar materiales a partir de indicaciones o documentos propios." },
+  { nombre: "NotebookLM", enlace: "https://notebooklm.google.com/", categoria: "preparar",
+    momentos: ["Antes de la clase"], nivel: "Intermedio",
+    descripcion: "Trabaja sobre las fuentes que se le cargan: las resume, responde preguntas sobre ellas y genera guías de estudio." },
+  { nombre: "Brisk Teaching", enlace: "https://www.briskteaching.com/", categoria: "preparar", tambien: ["evaluar"],
+    momentos: ["Antes de la clase", "Cierre"], nivel: "Intermedio",
+    descripcion: "Extensión para el navegador que usa inteligencia artificial para crear materiales, adaptar textos y redactar devoluciones." },
+  { nombre: "Chalkie", enlace: "https://chalkie.ai/", categoria: "preparar",
+    momentos: ["Antes de la clase"], nivel: "Inicial",
+    descripcion: "Genera presentaciones y hojas de trabajo con inteligencia artificial a partir de un tema y un nivel. El resultado se puede editar." },
+  { nombre: "Teachy", enlace: "https://teachy.ai/es", categoria: "preparar", tambien: ["evaluar"],
+    momentos: ["Antes de la clase"], nivel: "Inicial",
+    descripcion: "Plataforma para docentes que usa inteligencia artificial para preparar planes de clase, diapositivas, actividades y pruebas." },
+
+  // Motivar la participación
+  { nombre: "Mentimeter", enlace: "https://www.mentimeter.com/", categoria: "motivar", tambien: ["evaluar"],
+    momentos: ["Inicio", "Cierre"], nivel: "Inicial",
+    descripcion: "Presentaciones con encuestas, preguntas y nubes de palabras. El grupo responde desde el celular y los resultados se ven al instante." },
+  { nombre: "AhaSlides", enlace: "https://ahaslides.com/", categoria: "motivar", tambien: ["evaluar"],
+    momentos: ["Inicio", "Cierre"], nivel: "Inicial",
+    descripcion: "Presentaciones interactivas con cuestionarios, encuestas y ruletas para que el grupo participe en vivo." },
+  { nombre: "Wooclap", enlace: "https://www.wooclap.com/", categoria: "motivar", tambien: ["evaluar"],
+    momentos: ["Inicio", "Desarrollo", "Cierre"], nivel: "Intermedio",
+    descripcion: "Preguntas de distintos formatos para intercalar en la clase y conocer en el momento qué está comprendiendo el grupo." },
+
+  // Visualizar o simular
+  { nombre: "oPhysics", enlace: "https://ophysics.com/", categoria: "visualizar",
+    momentos: ["Desarrollo"], nivel: "Inicial",
+    descripcion: "Colección de simulaciones interactivas de Física: movimiento, fuerzas, ondas, óptica y electricidad, entre otros temas." },
+  { nombre: "Falstad Circuit Simulator", enlace: "https://www.falstad.com/circuit/", categoria: "visualizar",
+    momentos: ["Desarrollo"], nivel: "Avanzado",
+    descripcion: "Simulador de circuitos eléctricos. Muestra en forma animada la corriente y el voltaje mientras se modifica el circuito." },
+  { nombre: "ChemCollective Virtual Lab", enlace: "https://chemcollective.org/vlabs", categoria: "visualizar",
+    momentos: ["Desarrollo"], nivel: "Avanzado",
+    descripcion: "Laboratorio virtual de Química para mezclar reactivos y medir resultados. Incluye problemas organizados por concepto." },
+  { nombre: "NOBOOK", enlace: "https://www.nobook.com/", categoria: "visualizar",
+    momentos: ["Desarrollo"], nivel: "Avanzado",
+    descripcion: "Experimentos virtuales de Física, Química y Biología con equipos de laboratorio ajustables. El sitio principal está en chino." },
+  { nombre: "Learn.Genetics", enlace: "https://learn.genetics.utah.edu/", categoria: "visualizar",
+    momentos: ["Desarrollo"], nivel: "Inicial",
+    descripcion: "Recursos interactivos de la Universidad de Utah sobre genética, células y salud. El contenido está principalmente en inglés." },
+  { nombre: "The Concord Consortium", enlace: "https://concord.org/", categoria: "visualizar",
+    momentos: ["Desarrollo"], nivel: "Intermedio",
+    descripcion: "Actividades y modelos interactivos de ciencias, matemática e ingeniería. El contenido está principalmente en inglés." },
+  { nombre: "ARLOOPA", enlace: "https://app.arloopa.com/", categoria: "visualizar", tambien: ["motivar"],
+    momentos: ["Inicio", "Desarrollo"], nivel: "Intermedio",
+    descripcion: "Aplicación de realidad aumentada que permite ver modelos 3D en el espacio del aula a través del celular o la tableta." },
+  { nombre: "Genmagic", enlace: "https://genmagic.org/", categoria: "visualizar", tambien: ["preparar", "practicar"],
+    momentos: ["Antes de la clase", "Desarrollo"], nivel: "Intermedio",
+    descripcion: "Portal con herramientas para crear juegos y recursos educativos interactivos." },
+
+  // Practicar y afianzar
+  { nombre: "Wordwall", enlace: "https://wordwall.net/es", categoria: "practicar",
+    momentos: ["Desarrollo", "Cierre"], nivel: "Inicial",
+    descripcion: "Crea juegos a partir de plantillas, como ruletas, crucigramas o ejercicios de unir. También permite usar actividades de otros docentes." },
+  { nombre: "LearningApps", enlace: "https://learningapps.org/", categoria: "practicar",
+    momentos: ["Desarrollo", "Cierre"], nivel: "Inicial",
+    descripcion: "Ejercicios interactivos breves para asociar, ordenar, clasificar o completar. Se pueden usar los existentes o crear propios." },
+  { nombre: "Quizlet", enlace: "https://quizlet.com/es", categoria: "practicar",
+    momentos: ["Desarrollo", "Cierre"], nivel: "Inicial",
+    descripcion: "Tarjetas de estudio digitales para repasar vocabulario y conceptos, con distintos modos de práctica." },
+  { nombre: "Baamboozle", enlace: "https://www.baamboozle.com/", categoria: "practicar", tambien: ["motivar"],
+    momentos: ["Inicio", "Cierre"], nivel: "Inicial",
+    descripcion: "Juegos de preguntas por equipos que se proyectan en el aula. Los estudiantes no necesitan dispositivos." },
+  { nombre: "Blooket", enlace: "https://www.blooket.com/", categoria: "practicar", tambien: ["motivar"],
+    momentos: ["Desarrollo", "Cierre"], nivel: "Inicial",
+    descripcion: "Convierte un mismo cuestionario en distintos modos de juego en los que cada estudiante participa desde su dispositivo." },
+
+  // Crear y colaborar
+  { nombre: "Canva", enlace: "https://www.canva.com/es_419/", categoria: "crear", tambien: ["preparar"],
+    momentos: ["Antes de la clase", "Desarrollo"], nivel: "Inicial",
+    descripcion: "Diseño de presentaciones, infografías, afiches y videos con plantillas. Varias personas pueden editar a la vez." },
+
+  // Sortear, agrupar y medir el tiempo
+  { nombre: "Wheel of Names", enlace: "https://wheelofnames.com/es/", categoria: "organizar", tambien: ["motivar"],
+    momentos: ["Inicio", "Desarrollo"], nivel: "Inicial",
+    descripcion: "Ruleta en la que se escriben nombres o temas para sortear turnos, preguntas o participantes." },
+
+  // Evaluar
+  { nombre: "Edpuzzle", enlace: "https://edpuzzle.com/", categoria: "evaluar", tambien: ["preparar"],
+    momentos: ["Antes de la clase", "Desarrollo"], nivel: "Intermedio",
+    descripcion: "Agrega preguntas dentro de un video y registra las respuestas y el avance de cada estudiante." },
+  { nombre: "Socrative", enlace: "https://www.socrative.com/", categoria: "evaluar",
+    momentos: ["Desarrollo", "Cierre"], nivel: "Inicial",
+    descripcion: "Cuestionarios y preguntas rápidas con resultados en tiempo real para saber qué comprendió el grupo." },
+  { nombre: "Plickers", enlace: "https://www.plickers.com/", categoria: "evaluar",
+    momentos: ["Inicio", "Cierre"], nivel: "Intermedio",
+    descripcion: "Los estudiantes responden con tarjetas impresas y el docente las escanea con su celular. Solo hace falta un dispositivo." },
+  { nombre: "ClassPoint", enlace: "https://www.classpoint.io/", categoria: "evaluar", tambien: ["motivar"],
+    momentos: ["Desarrollo", "Cierre"], nivel: "Intermedio",
+    descripcion: "Complemento de PowerPoint que suma preguntas interactivas y herramientas de presentación a las diapositivas." },
+  { nombre: "Pear Deck", enlace: "https://www.peardeck.com/", categoria: "evaluar", tambien: ["motivar"],
+    momentos: ["Desarrollo", "Cierre"], nivel: "Intermedio",
+    descripcion: "Agrega preguntas interactivas a las diapositivas para que cada estudiante responda durante la explicación." }
+];
+
+/* =====================================================
+   4. FUNCIONAMIENTO (no hace falta modificarlo)
+   ===================================================== */
+const $ = (id) => document.getElementById(id);
+const VISTAS = ["inicio", "resultados", "acerca", "sugerir"];
+const TITULO = document.title;
+const normalizar = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const escapar = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const categoriaPorId = (id) => CATEGORIAS.find((c) => c.id === id);
+const vacio = () => ({ q: "", categoria: "", momento: "", nivel: "" });
+let estado = vacio();
+
+// La dirección guarda los filtros, así se puede compartir una búsqueda: #buscar?categoria=evaluar
+function direccion(e) {
+  const p = new URLSearchParams();
+  for (const k in e) if (e[k]) p.set(k, e[k]);
+  return p.toString() ? "#buscar?" + p : "#inicio";
+}
+
+$("lista-categorias").innerHTML = CATEGORIAS.map((c) => `
+  <li><a href="#buscar?categoria=${c.id}">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${c.icono}</svg>
+    <h3>${escapar(c.nombre)}</h3><span>${escapar(c.texto)}</span>
+  </a></li>`).join("");
+
+const grupo = (titulo, clave, valores) => `
+  <div role="group" aria-label="${titulo}"><h3>${titulo}</h3><div class="opciones">
+    ${valores.map((v) => `<button type="button" class="opcion" data-clave="${clave}" data-valor="${v}" aria-pressed="false">${v}</button>`).join("")}
+  </div></div>`;
+document.querySelectorAll("[data-filtros]").forEach((n) => {
+  n.innerHTML = grupo("Buscar por momento de la clase", "momento", MOMENTOS) + grupo("Buscar por nivel técnico", "nivel", NIVELES);
+});
+
+function filtrar() {
+  const palabras = normalizar(estado.q).split(/\s+/).filter(Boolean);
+  return HERRAMIENTAS.filter((h) => {
+    const cats = [h.categoria, ...(h.tambien || [])];
+    if (estado.categoria && !cats.includes(estado.categoria)) return false;
+    if (estado.momento && !h.momentos.includes(estado.momento)) return false;
+    if (estado.nivel && h.nivel !== estado.nivel) return false;
+    const nombres = cats.map((id) => categoriaPorId(id)?.nombre || "").join(" ");
+    const texto = normalizar([h.nombre, h.descripcion, nombres].join(" "));
+    return palabras.every((p) => texto.includes(p));
+  }).sort((a, b) => (b.categoria === estado.categoria) - (a.categoria === estado.categoria));
+}
+
+function ficha(h) {
+  const otras = (h.tambien || []).map((id) => categoriaPorId(id)?.nombre).filter(Boolean);
+  return `<li class="ficha">
+    <h3>${escapar(h.nombre)}</h3>
+    <p class="categoria">${escapar(categoriaPorId(h.categoria)?.nombre || "")}</p>
+    <p class="descripcion">${escapar(h.descripcion)}</p>
+    <dl>
+      <div><dt>Momento:</dt><dd>${h.momentos.join(", ")}</dd></div>
+      <div><dt>Nivel técnico:</dt><dd>${h.nivel}</dd></div>
+      ${otras.length ? `<div><dt>También para:</dt><dd>${escapar(otras.join(", "))}</dd></div>` : ""}
+    </dl>
+    <a class="boton" href="${escapar(h.enlace)}" target="_blank" rel="noopener">Abrir ${escapar(h.nombre)}</a>
+  </li>`;
+}
+
+function pintarResultados() {
+  const c = categoriaPorId(estado.categoria);
+  const lista = filtrar();
+  $("titulo-resultados").textContent = c ? c.nombre : "Herramientas";
+  $("bajada-resultados").textContent = c ? c.texto : "";
+  $("bajada-resultados").hidden = !c;
+  $("cantidad").textContent = lista.length === 1 ? "1 herramienta" : lista.length + " herramientas";
+  $("limpiar").hidden = !(estado.q || estado.momento || estado.nivel);
+  $("fichas").innerHTML = lista.map(ficha).join("");
+  $("vacio").hidden = lista.length > 0;
+}
+
+function mostrar(nuevaPagina) {
+  const [ruta, consulta] = location.hash.slice(1).split("?");
+  const vista = ruta === "buscar" ? "resultados" : ["acerca", "sugerir"].includes(ruta) ? ruta : "inicio";
+  estado = vacio();
+  if (vista === "resultados") {
+    const p = new URLSearchParams(consulta);
+    for (const k in estado) estado[k] = p.get(k) || "";
+    pintarResultados();
+  }
+  VISTAS.forEach((v) => { $("vista-" + v).hidden = v !== vista; });
+  $("portada").hidden = vista === "acerca" || vista === "sugerir";
+  if (document.activeElement !== $("busqueda")) $("busqueda").value = estado.q;
+  document.querySelectorAll(".opcion").forEach((b) => b.setAttribute("aria-pressed", estado[b.dataset.clave] === b.dataset.valor));
+  const activo = vista === "resultados" ? "#categorias" : ruta === "categorias" ? "#categorias" : "#" + vista;
+  document.querySelectorAll(".menu a").forEach((a) => a.getAttribute("href") === activo ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  const h2 = $("vista-" + vista).querySelector("h2");
+  document.title = vista === "inicio" ? TITULO : h2.textContent + " | " + TITULO;
+  if (!nuevaPagina) return;
+  if (vista === "resultados") { h2.focus({ preventScroll: true }); $("vista-resultados").scrollIntoView(); }
+  else if (ruta === "categorias") $("titulo-categorias").scrollIntoView();
+  else { scrollTo(0, 0); if (vista !== "inicio") h2.focus({ preventScroll: true }); }
+}
+
+// Cambia los filtros sin mover la página
+function aplicar(cambios) {
+  history.replaceState(null, "", direccion({ ...estado, ...cambios }));
+  mostrar(false);
+}
+
+$("busqueda").addEventListener("input", (e) => aplicar({ q: e.target.value.trimStart() }));
+$("buscador").addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (!estado.q.trim()) return;
+  $("busqueda").blur();
+  $("vista-resultados").scrollIntoView();
+});
+$("limpiar").addEventListener("click", () => {
+  $("busqueda").value = "";
+  const soloCategoria = { ...vacio(), categoria: estado.categoria };
+  history.replaceState(null, "", soloCategoria.categoria ? direccion(soloCategoria) : "#buscar");
+  mostrar(false);
+  $("titulo-resultados").focus({ preventScroll: true });
+});
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".opcion");
+  if (!b) return;
+  const { clave, valor } = b.dataset;
+  if (b.closest("#vista-inicio")) { location.hash = direccion({ ...vacio(), [clave]: valor }); return; }
+  const nuevo = { ...estado, [clave]: estado[clave] === valor ? "" : valor };
+  history.replaceState(null, "", direccion(nuevo) === "#inicio" ? "#buscar" : direccion(nuevo));
+  mostrar(false);
+});
+document.querySelector(".saltar").addEventListener("click", (e) => { e.preventDefault(); $("contenido").focus(); });
+
+if (FORMULARIO) {
+  $("enlace-formulario").href = FORMULARIO;
+  $("enlace-formulario").hidden = false;
+  $("sin-formulario").hidden = true;
+}
+addEventListener("hashchange", () => mostrar(true));
+mostrar(location.hash.length > 1);
+</script>
+</body>
+</html>
