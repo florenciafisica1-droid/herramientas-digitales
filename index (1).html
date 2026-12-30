@@ -85,6 +85,11 @@ main:focus, h2:focus { outline: none; }
 .barra button { padding: 6px 0; border: 0; background: none; color: var(--celeste-oscuro); font: inherit; font-size: 15px; text-decoration: underline; cursor: pointer; }
 .fichas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 18px 0 0; padding: 0; list-style: none; }
 .ficha { display: flex; flex-direction: column; padding: 20px; border: 1px solid var(--borde); border-radius: 10px; }
+.ficha figure { margin: -20px -20px 14px; }
+.ficha figure img, .sin-imagen { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 9px 9px 0 0; border-bottom: 1px solid var(--borde); }
+.ficha figcaption { padding: 8px 20px 0; font-size: 13px; line-height: 1.4; color: var(--tinta-suave); }
+.sin-imagen { display: grid; place-items: center; background: var(--amarillo); color: var(--rojo); }
+.sin-imagen svg { width: 56px; height: 56px; }
 .ficha h3 { font-size: 18px; }
 .ficha .categoria { margin-top: 2px; font-size: 14px; color: var(--rojo); }
 .ficha .descripcion { margin-top: 10px; font-size: 15px; color: var(--tinta-suave); }
@@ -93,6 +98,15 @@ main:focus, h2:focus { outline: none; }
 .ficha dt { flex: none; font-weight: 600; }
 .ficha dd { margin: 0; color: var(--tinta-suave); }
 .boton { display: inline-block; align-self: flex-start; margin-top: auto; padding: 9px 16px; border-radius: 8px; background: var(--grafito); color: var(--blanco); font-size: 15px; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.boton.claro { border: 0; background: var(--celeste-claro); color: var(--celeste-oscuro); font-family: inherit; line-height: inherit; cursor: pointer; }
+.boton.claro:hover { background: #c9e8f5; }
+.ventana { width: min(1000px, 94vw); max-width: none; max-height: 94vh; padding: 0; border: 0; border-radius: 12px; color: var(--tinta); }
+.ventana::backdrop { background: rgb(0 0 0 / .6); }
+.ventana header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 18px; }
+.ventana h2 { font-size: 17px; }
+.ventana iframe { display: block; width: 100%; height: min(620px, 70vh); border: 0; background: var(--celeste-claro); }
+.ventana p { padding: 12px 18px; font-size: 14px; color: var(--tinta-suave); }
 .boton:hover { background: var(--grafito-oscuro); }
 .vacio { margin-top: 18px; padding: 24px; border-radius: 10px; background: var(--celeste-claro); }
 
@@ -202,10 +216,20 @@ main:focus, h2:focus { outline: none; }
 
 </main>
 
+<dialog class="ventana" id="ventana" aria-labelledby="ventana-titulo">
+  <header>
+    <h2 id="ventana-titulo"></h2>
+    <button type="button" class="boton claro" id="cerrar">Cerrar</button>
+  </header>
+  <iframe id="marco" title="Ejemplo interactivo" allow="fullscreen; autoplay" allowfullscreen></iframe>
+  <p>¿No se ve el ejemplo? Puede <a id="ventana-enlace" target="_blank" rel="noopener">abrirlo en otra pestaña</a>.</p>
+</dialog>
+
 <footer class="pie">
   <div class="contenedor">Florencia Sierra y Sol Martínez · INET, Consejo de Formación en Educación</div>
 </footer>
 
+<script src="imagenes.js"></script>
 <script>
 /* =====================================================
    1. FORMULARIO DE SUGERENCIAS
@@ -238,6 +262,11 @@ const NIVELES = ["Inicial", "Intermedio", "Avanzado"];
    - categoria: uno de los "id" de arriba
    - tambien:   otras categorías donde es útil (opcional)
    - momentos y nivel: escritos igual que en las listas
+   - ejemplo:   texto debajo de la imagen (opcional)
+   - imagen:    archivo subido al repositorio, por ejemplo
+                "falstad.png" (opcional)
+   - probar:    enlace del ejemplo para el botón "Probar aquí",
+                y probarTitulo con su nombre (opcional)
    ===================================================== */
 const HERRAMIENTAS = [
   // Preparar materiales
@@ -249,111 +278,147 @@ const HERRAMIENTAS = [
     descripcion: "Asistente de inteligencia artificial de Anthropic. Permite elaborar y revisar materiales a partir de indicaciones o documentos propios." },
   { nombre: "Gemini Notebook", enlace: "https://notebooklm.google/", categoria: "preparar",
     momentos: ["Antes de la clase"], nivel: "Intermedio",
+    ejemplo: "página de inicio de la herramienta",
     descripcion: "Antes llamado NotebookLM. Trabaja sobre las fuentes que se le cargan: las resume, responde preguntas sobre ellas y genera guías de estudio." },
   { nombre: "Brisk Teaching", enlace: "https://www.briskteaching.com/", categoria: "preparar", tambien: ["evaluar"],
     momentos: ["Antes de la clase", "Cierre"], nivel: "Intermedio",
     descripcion: "Extensión para el navegador que usa inteligencia artificial para crear materiales, adaptar textos y redactar devoluciones." },
   { nombre: "Chalkie", enlace: "https://chalkie.ai/", categoria: "preparar",
     momentos: ["Antes de la clase"], nivel: "Inicial",
+    ejemplo: "pedido de una presentación sobre un tema",
     descripcion: "Genera presentaciones y hojas de trabajo con inteligencia artificial a partir de un tema y un nivel. El resultado se puede editar." },
   { nombre: "Teachy", enlace: "https://teachy.ai/es", categoria: "preparar", tambien: ["evaluar"],
     momentos: ["Antes de la clase"], nivel: "Inicial",
+    ejemplo: "clase con diapositivas, video y tarea",
     descripcion: "Plataforma para docentes que usa inteligencia artificial para preparar planes de clase, diapositivas, actividades y pruebas." },
 
   // Motivar la participación
   { nombre: "Mentimeter", enlace: "https://www.mentimeter.com/", categoria: "motivar", tambien: ["evaluar"],
     momentos: ["Inicio", "Cierre"], nivel: "Inicial",
+    ejemplo: "nube de palabras con las respuestas del grupo",
     descripcion: "Presentaciones con encuestas, preguntas y nubes de palabras. El grupo responde desde el celular y los resultados se ven al instante." },
   { nombre: "AhaSlides", enlace: "https://ahaslides.com/", categoria: "motivar", tambien: ["evaluar"],
     momentos: ["Inicio", "Cierre"], nivel: "Inicial",
+    ejemplo: "sorteo de equipos en vivo",
     descripcion: "Presentaciones interactivas con cuestionarios, encuestas y ruletas para que el grupo participe en vivo." },
   { nombre: "Wooclap", enlace: "https://www.wooclap.com/", categoria: "motivar", tambien: ["evaluar"],
     momentos: ["Inicio", "Desarrollo", "Cierre"], nivel: "Intermedio",
+    ejemplo: "pregunta de opción múltiple en el celular",
     descripcion: "Preguntas de distintos formatos para intercalar en la clase y conocer en el momento qué está comprendiendo el grupo." },
 
   // Visualizar o simular
   { nombre: "PhET", enlace: "https://phet.colorado.edu/es/", categoria: "visualizar",
     momentos: ["Desarrollo"], nivel: "Inicial",
+    ejemplo: "simulación “Fuerzas y Movimiento”",
+    probar: "https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_es.html",
+    probarTitulo: "Simulación “Fuerzas y Movimiento”",
     descripcion: "Simulaciones interactivas de Física, Química, Matemática, Biología y Ciencias de la Tierra, de la Universidad de Colorado. Muchas están en español." },
   { nombre: "oPhysics", enlace: "https://ophysics.com/", categoria: "visualizar",
     momentos: ["Desarrollo"], nivel: "Inicial",
+    ejemplo: "simulación de movimiento de proyectiles",
     descripcion: "Colección de simulaciones interactivas de Física: movimiento, fuerzas, ondas, óptica y electricidad, entre otros temas." },
   { nombre: "Falstad Circuit Simulator", enlace: "https://www.falstad.com/circuit/", categoria: "visualizar",
     momentos: ["Desarrollo"], nivel: "Avanzado",
     descripcion: "Simulador de circuitos eléctricos. Muestra en forma animada la corriente y el voltaje mientras se modifica el circuito." },
   { nombre: "ChemCollective Virtual Lab", enlace: "https://chemcollective.org/vlabs", categoria: "visualizar",
     momentos: ["Desarrollo"], nivel: "Avanzado",
+    ejemplo: "problema de dilución de glucosa",
     descripcion: "Laboratorio virtual de Química para mezclar reactivos y medir resultados. Incluye problemas organizados por concepto." },
   { nombre: "Learn.Genetics", enlace: "https://learn.genetics.utah.edu/", categoria: "visualizar",
     momentos: ["Desarrollo"], nivel: "Inicial",
+    ejemplo: "temas de genética, células y salud",
     descripcion: "Recursos interactivos de la Universidad de Utah sobre genética, células y salud. El contenido está principalmente en inglés." },
   { nombre: "The Concord Consortium", enlace: "https://concord.org/", categoria: "visualizar",
     momentos: ["Desarrollo"], nivel: "Intermedio",
     descripcion: "Actividades y modelos interactivos de ciencias, matemática e ingeniería. El contenido está principalmente en inglés." },
   { nombre: "ARLOOPA", enlace: "https://app.arloopa.com/", categoria: "visualizar", tambien: ["motivar"],
     momentos: ["Inicio", "Desarrollo"], nivel: "Intermedio",
+    ejemplo: "dinosaurio en 3D ubicado en una habitación",
     descripcion: "Aplicación de realidad aumentada que permite ver modelos 3D en el espacio del aula a través del celular o la tableta." },
   { nombre: "Genmagic", enlace: "https://portal.genmagic.net/", categoria: "visualizar", tambien: ["practicar"],
     momentos: ["Desarrollo", "Cierre"], nivel: "Inicial",
+    ejemplo: "simulador de refracción “El vaso mágico”",
     descripcion: "Portal en español con simuladores, juegos y aplicaciones interactivas organizados por materia y edad." },
 
   // Practicar y afianzar
   { nombre: "Educaplay", enlace: "https://es.educaplay.com/", categoria: "practicar", tambien: ["preparar", "evaluar"],
     momentos: ["Desarrollo", "Cierre"], nivel: "Inicial",
+    ejemplo: "crucigrama “Leyes de Newton”, de Marcos Acosta",
+    probar: "https://es.educaplay.com/juego/3883569-leyes_de_newton.html",
+    probarTitulo: "Crucigrama “Leyes de Newton”, de Marcos Acosta",
     descripcion: "Crea actividades interactivas como crucigramas, sopas de letras, cuestionarios o ejercicios de relacionar. También permite usar las de otros docentes." },
   { nombre: "Wordwall", enlace: "https://wordwall.net/es", categoria: "practicar",
     momentos: ["Desarrollo", "Cierre"], nivel: "Inicial",
+    ejemplo: "completar frases, cartas y unir parejas",
+    probar: "https://wordwall.net/es/embed/26881196acad48f3bb25693d96a05373?themeId=46",
+    probarTitulo: "Juego de preguntas “Dynamics” (en inglés), de Zarateaitor",
     descripcion: "Crea juegos a partir de plantillas, como ruletas, crucigramas o ejercicios de unir. También permite usar actividades de otros docentes." },
   { nombre: "LearningApps", enlace: "https://learningapps.org/", categoria: "practicar",
     momentos: ["Desarrollo", "Cierre"], nivel: "Inicial",
     descripcion: "Ejercicios interactivos breves para asociar, ordenar, clasificar o completar. Se pueden usar los existentes o crear propios." },
   { nombre: "Quizlet", enlace: "https://quizlet.com/es", categoria: "practicar",
     momentos: ["Desarrollo", "Cierre"], nivel: "Inicial",
+    ejemplo: "guías de estudio y tarjetas",
     descripcion: "Tarjetas de estudio digitales para repasar vocabulario y conceptos, con distintos modos de práctica." },
   { nombre: "Baamboozle", enlace: "https://www.baamboozle.com/", categoria: "practicar", tambien: ["motivar"],
     momentos: ["Inicio", "Cierre"], nivel: "Inicial",
+    ejemplo: "juegos creados por docentes",
     descripcion: "Juegos de preguntas por equipos que se proyectan en el aula. Los estudiantes no necesitan dispositivos." },
   { nombre: "Blooket", enlace: "https://www.blooket.com/", categoria: "practicar", tambien: ["motivar"],
     momentos: ["Desarrollo", "Cierre"], nivel: "Inicial",
+    ejemplo: "modo de juego de carrera",
     descripcion: "Convierte un mismo cuestionario en distintos modos de juego en los que cada estudiante participa desde su dispositivo." },
 
   // Crear y colaborar
   { nombre: "Canva", enlace: "https://www.canva.com/es_419/", categoria: "crear", tambien: ["preparar"],
     momentos: ["Antes de la clase", "Desarrollo"], nivel: "Inicial",
+    ejemplo: "tarea diseñada para asignar a estudiantes",
     descripcion: "Diseño de presentaciones, infografías, afiches y videos con plantillas. Varias personas pueden editar a la vez." },
   { nombre: "Genially", enlace: "https://genially.com/es/", categoria: "crear", tambien: ["preparar", "motivar"],
     momentos: ["Antes de la clase", "Desarrollo"], nivel: "Intermedio",
+    ejemplo: "juego, mapa mental, tabla periódica y tablero",
+    probar: "https://view.genially.com/6ac7903997e3bf5a7f17aa88",
+    probarTitulo: "Juego “Ruta de la Energía”",
     descripcion: "Creación de presentaciones, infografías, juegos e imágenes interactivas con plantillas y elementos animados." },
   { nombre: "Book Creator", enlace: "https://bookcreator.com/", categoria: "crear", tambien: ["preparar"],
     momentos: ["Antes de la clase", "Desarrollo"], nivel: "Inicial",
+    ejemplo: "imagen de la herramienta",
     descripcion: "Creación de libros digitales con texto, imágenes, audio, video y dibujos. La versión gratuita incluye una biblioteca de hasta 40 libros." },
   { nombre: "Heyzine", enlace: "https://heyzine.com/", categoria: "crear", tambien: ["preparar"],
     momentos: ["Antes de la clase", "Desarrollo"], nivel: "Inicial",
+    ejemplo: "revista para hojear creada desde un PDF",
     descripcion: "Convierte un PDF en una revista digital para hojear en pantalla. La revista puede diseñarse antes en Canva." },
 
   // Sortear, agrupar y medir el tiempo
   { nombre: "Wheel of Names", enlace: "https://wheelofnames.com/es/", categoria: "organizar", tambien: ["motivar"],
     momentos: ["Inicio", "Desarrollo"], nivel: "Inicial",
+    ejemplo: "ruleta para sortear nombres",
     descripcion: "Ruleta en la que se escriben nombres o temas para sortear turnos, preguntas o participantes." },
   { nombre: "Generador de grupos (Flat)", enlace: "https://flat.social/es/tools/group-randomizer", categoria: "organizar",
     momentos: ["Inicio", "Desarrollo"], nivel: "Inicial",
+    ejemplo: "página para armar los grupos",
     descripcion: "Divide una lista de nombres en grupos al azar, según el tamaño que se elija. No requiere crear una cuenta." },
 
   // Evaluar
   { nombre: "Edpuzzle", enlace: "https://edpuzzle.com/", categoria: "evaluar", tambien: ["preparar"],
     momentos: ["Antes de la clase", "Desarrollo"], nivel: "Intermedio",
+    ejemplo: "página de inicio de la herramienta",
     descripcion: "Agrega preguntas dentro de un video y registra las respuestas y el avance de cada estudiante." },
   { nombre: "Socrative", enlace: "https://www.socrative.com/", categoria: "evaluar",
     momentos: ["Desarrollo", "Cierre"], nivel: "Inicial",
+    ejemplo: "devolución inmediata a una respuesta",
     descripcion: "Cuestionarios y preguntas rápidas con resultados en tiempo real para saber qué comprendió el grupo." },
   { nombre: "Plickers", enlace: "https://www.plickers.com/", categoria: "evaluar",
     momentos: ["Inicio", "Cierre"], nivel: "Intermedio",
+    ejemplo: "tarjetas y respuestas de una pregunta",
     descripcion: "Los estudiantes responden con tarjetas impresas y el docente las escanea con su celular. Solo hace falta un dispositivo." },
   { nombre: "ClassPoint", enlace: "https://www.classpoint.io/", categoria: "evaluar", tambien: ["motivar"],
     momentos: ["Desarrollo", "Cierre"], nivel: "Intermedio",
+    ejemplo: "herramientas dentro de PowerPoint",
     descripcion: "Complemento de PowerPoint que suma preguntas interactivas y herramientas de presentación a las diapositivas." },
   { nombre: "Pear Deck", enlace: "https://www.peardeck.com/", categoria: "evaluar", tambien: ["motivar"],
     momentos: ["Desarrollo", "Cierre"], nivel: "Intermedio",
+    ejemplo: "devolución a la respuesta de un estudiante",
     descripcion: "Agrega preguntas interactivas a las diapositivas para que cada estudiante responda durante la explicación." }
 ];
 
@@ -403,9 +468,18 @@ function filtrar() {
   }).sort((a, b) => (b.categoria === estado.categoria) - (a.categoria === estado.categoria));
 }
 
+const imagenDe = (h) => h.imagen || (typeof IMAGENES !== "undefined" && IMAGENES[h.nombre]) || "";
+function figura(h) {
+  const src = imagenDe(h);
+  if (!src) return `<figure><div class="sin-imagen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${categoriaPorId(h.categoria)?.icono || ""}</svg></div></figure>`;
+  const texto = h.ejemplo ? "Ejemplo: " + h.ejemplo : "Imagen de " + h.nombre;
+  return `<figure><img src="${escapar(src)}" alt="${escapar(texto)}" width="640" height="360" loading="lazy"><figcaption>${escapar(texto)}. Fuente: ${escapar(h.nombre)}</figcaption></figure>`;
+}
+
 function ficha(h) {
   const otras = (h.tambien || []).map((id) => categoriaPorId(id)?.nombre).filter(Boolean);
   return `<li class="ficha">
+    ${figura(h)}
     <h3>${escapar(h.nombre)}</h3>
     <p class="categoria">${escapar(categoriaPorId(h.categoria)?.nombre || "")}</p>
     <p class="descripcion">${escapar(h.descripcion)}</p>
@@ -414,7 +488,10 @@ function ficha(h) {
       <div><dt>Nivel técnico:</dt><dd>${h.nivel}</dd></div>
       ${otras.length ? `<div><dt>También para:</dt><dd>${escapar(otras.join(", "))}</dd></div>` : ""}
     </dl>
-    <a class="boton" href="${escapar(h.enlace)}" target="_blank" rel="noopener">Abrir ${escapar(h.nombre)}</a>
+    <div class="acciones">
+      <a class="boton" href="${escapar(h.enlace)}" target="_blank" rel="noopener">Abrir ${escapar(h.nombre)}</a>
+      ${h.probar ? `<button type="button" class="boton claro" data-probar="${escapar(h.nombre)}" aria-label="Probar aquí un ejemplo de ${escapar(h.nombre)}">Probar aquí</button>` : ""}
+    </div>
   </li>`;
 }
 
@@ -483,6 +560,21 @@ document.addEventListener("click", (e) => {
   mostrar(false);
 });
 document.querySelector(".saltar").addEventListener("click", (e) => { e.preventDefault(); $("contenido").focus(); });
+
+// Botón "Probar aquí": el ejemplo se carga recién al tocarlo
+const ventana = $("ventana");
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-probar]");
+  if (!b) return;
+  const h = HERRAMIENTAS.find((x) => x.nombre === b.dataset.probar);
+  $("ventana-titulo").textContent = h.nombre + ": " + (h.probarTitulo || "ejemplo");
+  $("ventana-enlace").href = h.probar;
+  $("marco").src = h.probar;
+  ventana.showModal();
+});
+$("cerrar").addEventListener("click", () => ventana.close());
+ventana.addEventListener("click", (e) => { if (e.target === ventana) ventana.close(); });
+ventana.addEventListener("close", () => $("marco").removeAttribute("src"));
 
 if (FORMULARIO) {
   $("enlace-formulario").href = FORMULARIO;
